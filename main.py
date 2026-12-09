@@ -10,31 +10,26 @@ def solve_one(grid, start, end, w):
     cur = [start]
     d = 0
     while cur:
+        for p in cur:
+            if p == end:
+                return d
         d += 1
         nxt = []
         ap = nxt.append
         for p in cur:
             q = p - 1
-            if q == end:
-                return d
             if g[q]:
                 g[q] = 0
                 ap(q)
             q = p + 1
-            if q == end:
-                return d
             if g[q]:
                 g[q] = 0
                 ap(q)
             q = p - w
-            if q == end:
-                return d
             if g[q]:
                 g[q] = 0
                 ap(q)
             q = p + w
-            if q == end:
-                return d
             if g[q]:
                 g[q] = 0
                 ap(q)
